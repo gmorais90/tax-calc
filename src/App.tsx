@@ -1,4 +1,4 @@
-import './App.css'
+import './App.css';
 
 function App() {
   return (
@@ -8,7 +8,7 @@ function App() {
         <p className="text-gray-500 text-lg">Calculate your taxes effortlessly.</p>
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
