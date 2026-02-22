@@ -1,13 +1,10 @@
-// Raw data / API response
-export interface ApiTaxBracket {
-  min: number;
-  max?: number;
-  rate: number;
-}
+import { TAX_YEARS } from '../utils/const';
+import type { z } from 'zod';
+import type { ApiTaxBracketSchema, ApiTaxResponseSchema } from '../schemas';
 
-export interface ApiTaxResponse {
-  tax_brackets: ApiTaxBracket[];
-}
+// Raw data / API response — derived from Zod schemas
+export type ApiTaxBracket = z.infer<typeof ApiTaxBracketSchema>;
+export type ApiTaxResponse = z.infer<typeof ApiTaxResponseSchema>;
 
 // UI and calculation results
 export interface CalculatedTaxBand {
@@ -22,3 +19,6 @@ export interface TaxCalculationResult {
   effectiveRate: number;
   bands: CalculatedTaxBand[];
 }
+
+// Tax Year
+export type TaxYear = (typeof TAX_YEARS)[number];
